@@ -201,6 +201,15 @@ function seed() {
     addUser(em, pw, 'master', null, 0, 'Administrador');
     console.log('\n=== Administrador do sistema criado ===\n  e-mail: ' + em + (gen ? '\n  senha provisória: ' + pw + '\n  (anote e troque em "Alterar senha"; defina MASTER_PASSWORD para escolher a sua)' : '\n  senha: a definida em MASTER_PASSWORD') + '\n');
   }
+  const rp = process.env.RESET_MASTER_PASSWORD;
+  if (rp) {
+    if (rp.length < MINPW) console.log('RESET_MASTER_PASSWORD ignorada: use ao menos ' + MINPW + ' caracteres.');
+    else {
+      const em = normEmail(process.env.MASTER_EMAIL || 'grupoaqui.adm@gmail.com'), r = q("select id from users where email=? and role='master'").get(em);
+      if (r) { q('update users set hash=? where id=?').run(hashPw(rp), r.id); q('delete from sessions where user_id=?').run(r.id); console.log('Senha do administrador ' + em + ' redefinida. Remova RESET_MASTER_PASSWORD das variáveis.') }
+      else { addUser(em, rp, 'master', null, 0, 'Administrador'); console.log('Administrador ' + em + ' criado com a senha de RESET_MASTER_PASSWORD.') }
+    }
+  }
   if (!cfgGet('contato', null)) cfgSet('contato', process.env.CONTATO_EMAIL || 'rogerio.recife@alterdata.com.br');
   if (process.env.SEED_DEMO === '1' && !q('select id from emps limit 1').get()) {
     const t = new Date(), ad = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d) };
