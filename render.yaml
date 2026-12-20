@@ -1,0 +1,18 @@
+# Publicação com um clique no Render (Blueprint). Exige plano pago (disco persistente).
+services:
+  - type: web
+    name: aqui-resultado-comercial
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: MASTER_EMAIL
+        value: grupoaqui.adm@gmail.com
+      - key: MASTER_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: dados
+      mountPath: /data
+      sizeGB: 1

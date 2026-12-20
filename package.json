@@ -1,0 +1,10 @@
+{
+  "name": "aqui-resultado-comercial",
+  "version": "1.0.0",
+  "description": "Metas, obrigações e PDCA da equipe de vendas",
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js", "demo": "SEED_DEMO=1 node --no-warnings server.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED",
+  "private": true
+}
